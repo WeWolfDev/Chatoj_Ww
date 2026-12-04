@@ -367,6 +367,15 @@ func _ready():
 		_on_retry_button_mouse_exited
 	)
 
+	# Control: el foco produce el mismo efecto que el mouse
+	retry_button.focus_entered.connect(
+		_on_retry_button_mouse_entered
+	)
+
+	retry_button.focus_exited.connect(
+		_on_retry_button_mouse_exited
+	)
+
 	retry_button.button_down.connect(
 		_on_retry_button_down
 	)
@@ -389,6 +398,15 @@ func _ready():
 	)
 
 	menu_button.mouse_exited.connect(
+		_on_menu_button_mouse_exited
+	)
+
+	# Control: el foco produce el mismo efecto que el mouse
+	menu_button.focus_entered.connect(
+		_on_menu_button_mouse_entered
+	)
+
+	menu_button.focus_exited.connect(
 		_on_menu_button_mouse_exited
 	)
 
@@ -1201,8 +1219,8 @@ func _physics_process(delta):
 		)
 
 
-	elif Input.is_key_pressed(
-		KEY_SHIFT
+	elif Input.is_action_pressed(
+		"run"
 	):
 
 		current_speed = (
@@ -1252,7 +1270,7 @@ func update_footsteps(delta, input_direction):
 
 	footstep_index += 1
 
-	if Input.is_key_pressed(KEY_SHIFT) and not shield_active:
+	if Input.is_action_pressed("run") and not shield_active:
 		footstep_timer = footstep_run_interval
 	else:
 		footstep_timer = footstep_walk_interval
@@ -1976,6 +1994,7 @@ func take_damage(
 			final_damage = 0
 
 			AudioManager.play_sfx(SFX_PERFECT_BLOCK, -2.0)
+			GameFeedback.bloqueo_perfecto()
 
 			perfect_block_flash()
 
@@ -1994,6 +2013,8 @@ func take_damage(
 
 
 	if final_damage > 0:
+
+		GameFeedback.jugador_herido(shield_active)
 
 		if not shield_active:
 			AudioManager.play_sfx(SFX_HURT, -3.0, randf_range(0.96, 1.04))
@@ -2168,6 +2189,8 @@ func die():
 
 	if is_dead:
 		return
+
+	GameFeedback.jugador_muerto()
 
 
 	is_dead = true

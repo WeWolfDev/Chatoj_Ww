@@ -10,6 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://dwl7wo0y04ss" path="res://assets/graphics/Rediseno/prop_1.png" id="7_ivac2"]
 [ext_resource type="Texture2D" uid="uid://cj2d2wqpyodyi" path="res://assets/graphics/library/Trees/Tree_2.png" id="8_i4u80"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_murom40"]
+size = Vector2(720, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_murom41"]
+size = Vector2(720, 64)
+
 [node name="Mapa4" type="Node2D" unique_id=387994732]
 oversampling_with_scale = 1
 texture_filter = 1
@@ -353,3 +359,13 @@ texture = ExtResource("8_i4u80")
 position = Vector2(504.00006, 384.00003)
 scale = Vector2(1.5624994, 1.5642856)
 texture = ExtResource("8_i4u80")
+
+[node name="MuroSuperiorColision" type="StaticBody2D" parent="." unique_id=345309446]
+
+[node name="Segmento1" type="CollisionShape2D" parent="MuroSuperiorColision" unique_id=1608575088]
+position = Vector2(344, 0)
+shape = SubResource("RectangleShape2D_murom40")
+
+[node name="Segmento2" type="CollisionShape2D" parent="MuroSuperiorColision" unique_id=266707443]
+position = Vector2(1256, 0)
+shape = SubResource("RectangleShape2D_murom41")

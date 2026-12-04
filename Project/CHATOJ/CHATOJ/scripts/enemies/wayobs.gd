@@ -368,6 +368,7 @@ func _on_hurtbox_area_entered(area):
 	if area.is_in_group("player_attack"):
 
 		AudioManager.play_2d(SFX_SWORD_HIT, global_position, -7.0, randf_range(0.96, 1.04))
+		GameFeedback.golpe_espada(global_position)
 
 		var player = area.get_parent()
 
@@ -468,6 +469,8 @@ func flash_hurt():
 # =========================
 
 func die():
+
+	GameFeedback.muerte_enemigo(global_position, true)
 
 	AudioManager.play_2d(SFX_DEATH, global_position, -4.0)
 

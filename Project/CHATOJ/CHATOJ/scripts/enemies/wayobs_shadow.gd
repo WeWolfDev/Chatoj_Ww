@@ -377,6 +377,7 @@ func vanish():
 	hurtbox.set_deferred("monitoring", false)
 
 	AudioManager.play_2d(SFX_VANISH, global_position, -6.0, randf_range(0.96, 1.04))
+	GameFeedback.ilusion_desvanecida(global_position)
 
 	print("La ilusión se desvanece")
 

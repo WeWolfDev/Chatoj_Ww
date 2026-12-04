@@ -204,6 +204,7 @@ func hit_enemy(enemy):
 	has_hit = true
 
 	AudioManager.play_2d(SFX_DAGGER_HIT, global_position, -3.0, randf_range(0.97, 1.03))
+	GameFeedback.golpe_daga(global_position)
 
 
 	# =========================

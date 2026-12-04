@@ -247,6 +247,7 @@ func _on_hurtbox_area_entered(area):
 	if area.is_in_group("player_attack"):
 
 		AudioManager.play_2d(SFX_SWORD_HIT, global_position, -8.0, randf_range(0.96, 1.04))
+		GameFeedback.golpe_espada(global_position)
 
 		print("Murciélago golpeado por el jugador")
 
@@ -317,6 +318,8 @@ func flash_hurt():
 # =========================
 
 func die():
+
+	GameFeedback.muerte_enemigo(global_position, false)
 
 	AudioManager.play_2d(SFX_DEATH, global_position, -5.0, randf_range(0.96, 1.04))
 

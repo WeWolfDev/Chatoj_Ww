@@ -17,7 +17,8 @@ func _ready():
 	location_label.add_theme_font_size_override("font_size",18)
 	overlay.add_child(location_label)
 	help_label = Label.new()
-	help_label.text = "WASD  mover   ·   Shift  correr   ·   Espacio  esquivar\nClic izq.  atacar   ·   Clic der.  escudo   ·   E  daga   ·   R  curar\nEsc  menú"
+	update_help_text()
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	help_label.position = Vector2(24,620)
 	help_label.add_theme_font_size_override("font_size",14)
 	help_label.add_theme_color_override("font_color",Color("e8ddbc"))
@@ -38,7 +39,16 @@ func _process(_delta):
 	location_label.text = area
 	help_label.position.y = get_viewport_rect().size.y - 82
 
-func _unhandled_key_input(event):
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_ESCAPE:
-			get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+const HELP_TECLADO = "WASD  mover   ·   Shift  correr   ·   Espacio  esquivar\nClic izq.  atacar   ·   Clic der.  escudo   ·   E  daga   ·   R  curar\nEsc  menú"
+const HELP_CONTROL = "Stick izq. / Cruceta  mover   ·   RT  correr   ·   A  esquivar\nX  atacar   ·   LT / LB  escudo   ·   Y  daga   ·   B  curar\nView  menú"
+
+func update_help_text():
+	if Input.get_connected_joypads().size() > 0:
+		help_label.text = HELP_CONTROL
+	else:
+		help_label.text = HELP_TECLADO
+
+func _on_joy_connection_changed(_device, _connected):
+	update_help_text()
+
+# Volver al menú (Esc / View) ahora lo maneja el autoload GameFeedback.

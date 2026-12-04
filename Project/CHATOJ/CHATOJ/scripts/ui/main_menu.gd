@@ -77,6 +77,15 @@ func _ready():
 		_on_play_button_mouse_exited
 	)
 
+	# Control: el foco produce el mismo efecto que el mouse
+	play_button.focus_entered.connect(
+		_on_play_button_mouse_entered
+	)
+
+	play_button.focus_exited.connect(
+		_on_play_button_mouse_exited
+	)
+
 
 	# =========================
 	# BOTÓN SALIR
@@ -91,6 +100,15 @@ func _ready():
 	)
 
 	quit_button.mouse_exited.connect(
+		_on_quit_button_mouse_exited
+	)
+
+	# Control: el foco produce el mismo efecto que el mouse
+	quit_button.focus_entered.connect(
+		_on_quit_button_mouse_entered
+	)
+
+	quit_button.focus_exited.connect(
 		_on_quit_button_mouse_exited
 	)
 
@@ -175,6 +193,15 @@ func setup_button_animations():
 
 	play_button.modulate = Color.WHITE
 	quit_button.modulate = Color.WHITE
+
+
+	# Navegación con control (stick / cruceta + A)
+	play_button.focus_neighbor_bottom = play_button.get_path_to(quit_button)
+	play_button.focus_neighbor_top = play_button.get_path_to(quit_button)
+	quit_button.focus_neighbor_top = quit_button.get_path_to(play_button)
+	quit_button.focus_neighbor_bottom = quit_button.get_path_to(play_button)
+
+	play_button.grab_focus()
 
 
 # =========================
@@ -381,3 +408,24 @@ func _on_quit_button_pressed():
 	await get_tree().create_timer(0.12).timeout
 
 	get_tree().quit()
+
+
+# =========================
+# RESPALDO PARA CONTROL
+# =========================
+# Si ningún botón tiene el foco, el control vuelve a seleccionar "Jugar".
+
+func _unhandled_input(event):
+
+	if get_viewport().gui_get_focus_owner() != null:
+		return
+
+	if (
+		event.is_action_pressed("ui_accept")
+		or event.is_action_pressed("ui_up")
+		or event.is_action_pressed("ui_down")
+		or event.is_action_pressed("ui_left")
+		or event.is_action_pressed("ui_right")
+	):
+		play_button.grab_focus()
+		get_viewport().set_input_as_handled()
